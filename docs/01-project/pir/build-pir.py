@@ -40,13 +40,8 @@ def child(parent, prefix: str, name: str, attrs=None, text=None):
     return element
 
 
-def plain(value: str) -> str:
-    value = re.sub(r"\[([^]]+)\]\([^)]+\)", r"\1", value)
-    return re.sub(r"\*\*|\*|`|<br\s*/?>", "", value)
-
-
-def add_inline(parent, value: str, notes: dict[str, str], used: set[str]):
-    token = re.compile(r"\[\^(\d+)\]|\[([^]]+)\]\(([^)]+)\)|`([^`]+)`|\*\*([^*]+)\*\*|\*([^*]+)\*")
+def add_inline(parent, value: str):
+    token = re.compile(r"\[([^]]+)\]\(([^)]+)\)|`([^`]+)`|\*\*([^*]+)\*\*|\*([^*]+)\*")
     pos = 0
 
     def add_text(target, content):
@@ -59,18 +54,8 @@ def add_inline(parent, value: str, notes: dict[str, str], used: set[str]):
 
     for match in token.finditer(value):
         add_text(parent, value[pos:match.start()])
-        number, label, href, code, bold, italic = match.groups()
-        if number:
-            if number not in used:
-                note = child(parent, "text", "note", {"text:note-class": "footnote", "text:id": f"ftn{number}"})
-                child(note, "text", "note-citation", text=number)
-                body = child(note, "text", "note-body")
-                p = child(body, "text", "p", {"text:style-name": "Footnote"})
-                p.text = plain(notes[number])
-                used.add(number)
-            else:
-                child(parent, "text", "span", {"text:style-name": "Super"}, number)
-        elif label:
+        label, href, code, bold, italic = match.groups()
+        if label:
             link = child(parent, "text", "a", {"xlink:href": href, "xlink:type": "simple"}, label)
         else:
             style = "Code" if code else "Bold" if bold else "Italic"
@@ -79,9 +64,9 @@ def add_inline(parent, value: str, notes: dict[str, str], used: set[str]):
     add_text(parent, value[pos:])
 
 
-def paragraph(root, value: str, style: str, notes, used):
+def paragraph(root, value: str, style: str):
     p = child(root, "text", "p", {"text:style-name": style})
-    add_inline(p, value.replace("<br>", " ").replace("<br/>", " "), notes, used)
+    add_inline(p, value.replace("<br>", " ").replace("<br/>", " "))
     return p
 
 
@@ -107,10 +92,10 @@ def build_styles():
     pstyle("Cover", size="12pt", after="0.28cm", extra={"fo:text-align": "center"})
     pstyle("Caption", size="12pt", after="0.22cm", extra={"fo:text-align": "start", "fo:keep-together": "always"})
     pstyle("TableText", size="12pt", after="0cm", extra={"fo:text-align": "start"})
-    pstyle("Footnote", size="10pt", after="0.06cm", extra={"fo:line-height": "115%"})
+    pstyle("Reference", after="0.12cm", extra={"fo:text-align": "start", "fo:margin-left": "0.8cm", "fo:text-indent": "-0.8cm"})
     pstyle("Image", after="0.1cm", extra={"fo:text-align": "center", "fo:keep-with-next": "always"})
     pstyle("Break", after="0cm", extra={"fo:break-before": "page"})
-    for name, props in {"Bold": {"fo:font-weight": "bold"}, "Italic": {"fo:font-style": "italic"}, "Code": {"fo:font-family": "Liberation Mono", "fo:font-size": "10pt"}, "Super": {"style:text-position": "super 58%"}}.items():
+    for name, props in {"Bold": {"fo:font-weight": "bold"}, "Italic": {"fo:font-style": "italic"}, "Code": {"fo:font-family": "Liberation Mono", "fo:font-size": "10pt"}}.items():
         e = child(styles, "style", "style", {"style:name": name, "style:family": "text"})
         child(e, "style", "text-properties", props)
     for name in ("H1", "H2"):
@@ -128,34 +113,28 @@ def build_styles():
     return etree.tostring(root, xml_declaration=True, encoding="UTF-8")
 
 
-def build_content(lines, notes):
+def build_content(lines):
     root = etree.Element(q("office", "document-content"), nsmap=NS)
     root.set(q("office", "version"), "1.2")
     auto = child(root, "office", "automatic-styles")
     table_style = child(auto, "style", "style", {"style:name": "TableBox", "style:family": "table-cell"})
     child(table_style, "style", "table-cell-properties", {"fo:border": "0.5pt solid #777777", "fo:padding": "0.08cm"})
     body = child(child(root, "office", "body"), "office", "text")
-    used: set[str] = set()
     images: dict[str, bytes] = {}
     buffer: list[str] = []
     in_cover = True
     breaks = 0
-    in_literature = False
 
     def flush():
         if buffer:
             value = " ".join(s.strip() for s in buffer).strip()
             style = "Cover" if in_cover else "Caption" if value.startswith(("**Слика ", "**Табела ")) else "Standard"
-            paragraph(body, value, style, notes, used)
+            paragraph(body, value, style)
             buffer.clear()
 
     i = 0
     while i < len(lines):
         line = lines[i].rstrip()
-        if line.startswith("# 12. ") and in_literature:
-            for number, reference in notes.items():
-                paragraph(body, f"[{number}] {plain(reference)}", "Standard", notes, used)
-            in_literature = False
         if not line.strip():
             flush(); i += 1; continue
         if line.startswith("---"):
@@ -164,8 +143,6 @@ def build_content(lines, notes):
                 child(body, "text", "p", {"text:style-name": "Break"})
                 in_cover = False
             i += 1; continue
-        if line.startswith("# 11. "):
-            in_literature = True
         if line.startswith("!["):
             flush()
             target = re.search(r"\]\(([^)]+)\)", line).group(1)
@@ -180,6 +157,9 @@ def build_content(lines, notes):
             child(frame, "draw", "image", {"xlink:href": f"Pictures/{picture.name}", "xlink:type": "simple", "xlink:show": "embed", "xlink:actuate": "onLoad"})
             images[picture.name] = picture.read_bytes()
             i += 1; continue
+        if re.match(r"^\[\d+\] ", line):
+            flush(); paragraph(body, line, "Reference")
+            i += 1; continue
         if line.startswith("|"):
             flush(); rows = []
             while i < len(lines) and lines[i].startswith("|"):
@@ -193,28 +173,28 @@ def build_content(lines, notes):
                 tr = child(table, "table", "table-row")
                 for cell in row:
                     tc = child(tr, "table", "table-cell", {"table:style-name": "TableBox", "office:value-type": "string"})
-                    paragraph(tc, cell, "TableText", notes, used)
+                    paragraph(tc, cell, "TableText")
             continue
         if line.startswith("#"):
             flush(); depth = len(line) - len(line.lstrip("#")); title = line[depth:].strip()
             if in_cover:
                 if title != "Насловна страна":
-                    paragraph(body, title, "Title" if depth == 1 else "Cover", notes, used)
+                    paragraph(body, title, "Title" if depth == 1 else "Cover")
             else:
                 h = child(body, "text", "h", {"text:outline-level": "1" if depth == 1 else "2", "text:style-name": "H1" if depth == 1 else "H2"})
-                add_inline(h, title, notes, used)
+                add_inline(h, title)
             i += 1; continue
         if line.startswith(("* ", "- ")) or re.match(r"\d+\. ", line):
-            flush(); paragraph(body, ("• " + line[2:]) if line.startswith(("* ", "- ")) else line, "Standard", notes, used)
+            flush(); paragraph(body, ("• " + line[2:]) if line.startswith(("* ", "- ")) else line, "Standard")
             i += 1; continue
         if line == "$$":
             flush(); i += 1; math = []
             while i < len(lines) and lines[i] != "$$": math.append(lines[i]); i += 1
-            paragraph(body, " ".join(math).replace("\\", ""), "Standard", notes, used)
+            paragraph(body, " ".join(math).replace("\\", ""), "Standard")
             i += 1; continue
         if in_cover:
             flush()
-            paragraph(body, line, "Cover", notes, used)
+            paragraph(body, line, "Cover")
         else:
             buffer.append(line)
         i += 1
@@ -224,10 +204,8 @@ def build_content(lines, notes):
 
 def main():
     lines = SOURCE.read_text().splitlines()
-    notes = {m.group(1): m.group(2) for line in lines if (m := re.match(r"^\[\^(\d+)\]:\s*(.+)$", line))}
     start = next(i for i, line in enumerate(lines) if line.startswith("## Насловна страна"))
-    lines = [line for line in lines[start:] if not re.match(r"^\[\^\d+\]:", line)]
-    content, images = build_content(lines, notes)
+    content, images = build_content(lines[start:])
     manifest = etree.Element(q("manifest", "manifest"), nsmap={"manifest": NS["manifest"]})
     manifest.set(q("manifest", "version"), "1.2")
     for path, mime in [("/", "application/vnd.oasis.opendocument.text"), ("content.xml", "text/xml"), ("styles.xml", "text/xml")]:

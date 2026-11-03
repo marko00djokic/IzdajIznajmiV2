@@ -5,7 +5,7 @@
 **Predmet u okviru kog se razvija aplikacija:** Programiranje u integrisanim
 tehnologijama  
 **Status:** tehnički rukopis je u toku; formalna predaja čeka odluku o obimu i mentorski pregled<br>
-**Datum provere:** 23. oktobar 2026.<br>
+**Datum provere:** 3. novembar 2026. (citiranje i izvoz; tehnički nalazi su iz prethodnih preseka)<br>
 **Aktuelni nacrt:** [verzija 0.2](pir-verzija-0-2.md); tehnički rezultati su zabeleženi na preseku koda `1f39d57315bb674b68d9fab7f07c411f1695a054` i proverama iz [baseline-a](research/technical-baseline-2026-09-23.md)<br>
 **Izvori za ovu fazu:** [primer PIR rada](sources/pir-primer-aleksa-matejic.pdf),
 [prezentacija sa uputstvom](sources/pir-uputstvo-prezentacija-v23-2.pptx),
@@ -31,7 +31,7 @@ Odluka za naredni rad je da se najpre završi pisani tehnički deo PIR-a: opis
 praktičnog problema i postojećeg toka, projektovano rešenje, arhitektura,
 algoritam, konkretan primer obračuna, metod offline poređenja, stvarni tehnički
 rezultati i njihova ograničenja. Zatim slede dijagrami, uređivanje literature,
-fusnote i Word/PDF prelom. Gotova javna aplikacija pripada završnom master radu;
+numerisani citati i Word/PDF prelom. Gotova javna aplikacija pripada završnom master radu;
 PIR mora jasno opisati šta je postojeće, šta je lokalno ispitano i šta se
 predlaže za master rad.
 
@@ -51,13 +51,13 @@ znači da deo artefakta postoji; `nije započeto` da traženi izlaz još ne post
 `odloženo` da posao nije u sadašnjem prioritetu; `čeka odluku` da naredni korak
 zavisi od mentora ili nastavnika. Oznake ne izražavaju procenat napretka.
 
-| ID | Oblast | Status 23. 10. 2026. | Dokaz sadašnjeg stanja | Uslov za „završeno“ / sledeći korak |
+| ID | Oblast | Status 3. 11. 2026. | Dokaz sadašnjeg stanja | Uslov za „završeno“ / sledeći korak |
 | --- | --- | --- | --- | --- |
 | T1 | Tehnički offline materijal | **Završeno** | [Dataset, scenariji i manifest](research/README.md), [offline izlaz](research/offline-evaluation-v1.json) i [test baseline](research/technical-baseline-2026-09-23.md): 30 sintetičkih oglasa, S1/S2 sa 16/13 kandidata, tri potpune liste; poslednji zabeleženi ciljani skup 23 testa / 564 asercije. | Završeno za definisani lokalni ogled; ne podrazumeva kvalitet rangiranja, produkcioni API ili trajanje najma. |
 | T2 | Opis rešenja i tehnička analiza u PIR-u | **Završeno** | [Poglavlja 4 i 6 verzije 0.2](pir-verzija-0-2.md) razdvajaju javni tok, lokalni ogled i predlog; pozicije i skorovi za S1/S2 provereni su 23. 10. 2026. prema [zamrznutom izlazu](research/offline-evaluation-v1.json), kodu i logu. Nova ciljna provera na `abe0d9e` sa radnim izmenama: 11 testova / 524 asercije; [baseline](research/technical-baseline-2026-09-23.md) odvaja istorijski puni suite. | Završeno za tehnički rukopis; nezavisna relevantnost i odluka o obimu ostaju O1/O2. |
 | T3 | Dijagrami | **Završeno** | Tri [Mermaid izvora, SVG i PNG izvoza](diagrams/) ugrađena su kao slike 1–3 sa pozivima i punim izvorima u [rukopisu](pir-verzija-0-2.md); izvoz i vizuelni pregled PDF strana 9, 10 i 12 obavljeni 23. 10. 2026. | Završeno za tehnički nacrt; po eventualnoj izmeni rukopisa ponoviti izvoz. |
-| T4 | Literatura i citati | **U toku** | [Matrica](research/literature-matrix.md) beleži proveru svih 24 zapisa 23. 10. 2026: OpenAlex (22 prvobitna tačna poklapanja, L19 razrešen posle ispravke DOI-ja, L1 potvrđen MIT zapisom), dopunski Semantic Scholar i primarne stranice. Puni tekst je pročitan za L10, L15 i L20; apstrakti i izdavački opisi za ostale dostupne izvore, a samo metapodaci za L1–L2, L12, L14, L22 i L24. [Rukopis i fusnote](pir-verzija-0-2.md) ispravljaju L4, L6, L13, L17, L19, L24 i sužavaju tvrdnje prema nivou pristupa. | Pre formalne predaje pribaviti primarne radove za preostale zapise sa samo metapodacima, posebno časopisnu verziju L1 i sadržaj L12; eventualne nove nalaze uneti bez izvođenja detaljnih zaključaka iz kataloškog zapisa. |
-| T5 | Akademska forma i izlazni dokument | **U toku** | [DOCX](pir-za-mentorski-pregled.docx) i [PDF](pir-za-mentorski-pregled.pdf) ponovo izvezeni 23. 10. 2026. iz [ODT-a i skripte](build-pir.py); PDF ima 23 A4 strane, slike 1–3 i tabele pregledane, uklonjena prazna strana pre tabele 3, 24 stvarne fusnote su pri dnu strana, DOCX margine 2,5 cm i TNR 12 pt deklarisani u stilu. | Za doslovni TNR u PDF-u potreban je instaliran licencirani font i novi izvoz (sada Liberation Serif zamena); pre formalne predaje dopuniti potvrđene administrativne podatke i, ako mentor zahteva, sadržaj sa brojevima strana. |
+| T4 | Literatura i citati | **U toku** | [Matrica](research/literature-matrix.md) beleži proveru svih 24 zapisa 23. 10. 2026: OpenAlex (22 prvobitna tačna poklapanja, L19 razrešen posle ispravke DOI-ja, L1 potvrđen MIT zapisom), dopunski Semantic Scholar i primarne stranice. Puni tekst je pročitan za L10, L15 i L20; apstrakti i izdavački opisi za ostale dostupne izvore, a samo metapodaci za L1–L2, L12, L14, L22 i L24. [Rukopis](pir-verzija-0-2.md) od 3. 11. koristi oznake `[n]` uz tvrdnje i jedinstven numerisani spisak na kraju. | Pre formalne predaje pribaviti primarne radove za preostale zapise sa samo metapodacima, posebno časopisnu verziju L1 i sadržaj L12; eventualne nove nalaze uneti bez izvođenja detaljnih zaključaka iz kataloškog zapisa. |
+| T5 | Akademska forma i izlazni dokument | **U toku** | [DOCX](pir-za-mentorski-pregled.docx) i [PDF](pir-za-mentorski-pregled.pdf) ponovo izvezeni 3. 11. 2026. iz [ODT-a i skripte](build-pir.py); PDF ima 21 A4 stranu, a DOCX 24 odvojene bibliografske stavke i nema fusnote. DOCX margine 2,5 cm i TNR 12 pt deklarisani su u stilu; raspored slika i tabela proveravan je u prethodnom izvozu 23. 10. | Vizuelno pregledati novi prelom; za doslovni TNR u PDF-u potreban je instaliran licencirani font i novi izvoz (sada Liberation Serif zamena); pre formalne predaje dopuniti potvrđene administrativne podatke i, ako mentor zahteva, sadržaj sa brojevima strana. |
 | O1 | Obim hipoteza i predaja | **Čeka odluku** | [Verzija 0.2](pir-verzija-0-2.md) navodi H1–H3 bez empirijskih zaključaka; ime mentora u organizaciji je prazno. | Sa mentorom/nastavnikom potvrditi obim PIR-a, potrebne rezultate i formalne podatke; tek zatim prilagoditi hipoteze i tražiti odobrenje rukopisa. |
 | O2 | Nezavisne ocene i test korisnika | **Odloženo** | [Instrumenti](research/instruments.md) i protokol postoje, ali nema ocena, pilota ni učesničkih rezultata. | Posle tehničkog rukopisa odlučiti sa mentorom šta pripada PIR-u, a šta master radu; pokrenuti merenja samo za odobreni obim. |
 
@@ -94,9 +94,12 @@ desilo. Spoljne potvrde treba evidentirati kada budu dostupne.
   doprinosa sa proverom hipoteza, zaključak i literatura. Slike i tabele imaju
   broj, naziv, pun izvor i pozivanje iz teksta.
 - **Forma:** priložena prezentacija preporučuje **20–30 A4 strana**, margine
-  2,5 cm, prored 1,5, Times New Roman 12 i citate u fusnotama. Raniji cilj
-  30–35, odnosno do 40 strana, nije potvrđeno odstupanje od uputstva. Dok
-  nastavnik ne odobri duži obim, planirati 20–30 strana.
+  2,5 cm, prored 1,5 i Times New Roman 12. Prezentacija navodi fusnote, dok
+  aktuelni rukopis po odluci studenta koristi oznake `[n]` u tekstu i pun
+  numerisani spisak literature na kraju; konačnu usaglašenost proveriti sa
+  mentorom. Raniji cilj 30–35, odnosno do 40 strana, nije potvrđeno
+  odstupanje od uputstva. Dok nastavnik ne odobri duži obim, planirati 20–30
+  strana.
 - **Odobravanje:** mentor i predmetni nastavnik odobravaju temu i plan. Gotov
   rad se prvo šalje mentoru, pa posle njegovog odobrenja nastavniku. Uputstvo
   zahteva mentora iz organizacije i saradnju sa organizacijom; proveriti ime,
@@ -117,10 +120,10 @@ statusa iznad.
 | Pre 0.2: usaglašavanje | Mentoru dostaviti granicu, H1–H3, scenarije, obim i eksperiment. Zabeležiti odluke o planu, obimu/prilozima, organizaciji i mentoru u njoj, radu sa učesnicima i protokolu podataka. | Otvorene tačke su jasno zapisane. Tehnički rad može teći nezavisno, a rad sa učesnicima i formalna predaja čekaju potrebne potvrde. |
 | Pre 0.2: metod | Primarni `λ=0,25` i analiza osetljivosti `{0; 0,25; 0,50}` zaključani su 23. septembra 2026, pre offline poređenja; nulta verzija sa `λ=0,20` je istorijska. Aktivni instrument ima četiri odvojene Likert stavke, a ranije tri su istorijski predlog. Pre merenja još zaključati H1–H3, metrike i ostatak instrumenta. Pravilo za ocenjivače je zaključano istog dana: svako neslaganje ide na dokumentovani konsenzus, a bez njega na trećeg slepog ocenjivača; konačna ocena je medijana tri celobrojne ocene. | Jedan protokol bez protivurečnih vrednosti i naknadnog izbora parametra prema ishodu. |
 | 0.2: tehnički rad | U izolovanom okruženju instalirati zaključane zavisnosti bez izmene lock fajlova i pokrenuti ciljane Laravel provere. Zamrznuti dozvoljen/sintetički dataset sa poreklom i SHA-256, S1/S2 i hard filtere. Napraviti offline adapter za hibrid, testirati filtere, normalizaciju, missing podatke, tie-break i determinističnost. Na istim kandidatima uporediti bazni redosled, postojeću heuristiku i hibrid; sačuvati verzije, parametre i rank liste. | Komande, test log, checksum i reproduktivni izlazi postoje. H1 se analizira tek uz nezavisne relevance ocene. |
-| 0.2: tekst | Osvežiti tehničku matricu na novom commit-u, proveriti bibliografske zapise, dodati dijagrame komponenti, sekvence i podataka sa zasebnom svrhom. Pripremiti DOCX za pregled sa stvarnim sadržajem i fusnotama. | Nacrt odvaja postojeće, eksperimentalno i planirano; obim i forma su pregledani prema odobrenom okviru. |
+| 0.2: tekst | Osvežiti tehničku matricu na novom commit-u, proveriti bibliografske zapise, dodati dijagrame komponenti, sekvence i podataka sa zasebnom svrhom. Pripremiti DOCX za pregled sa stvarnim sadržajem i numerisanim izvorima na kraju. | Nacrt odvaja postojeće, eksperimentalno i planirano; obim i forma su pregledani prema odobrenom okviru. |
 | 0.3: pilot | Pripremiti izolovanu A/B UI varijantu i minimalni logging. Proveriti prevod SUS-a, saglasnost, zadatke, četiri sekvence, 12–18 kandidata po scenariju i težinu S1/S2. Sačuvati pilot izveštaj i reviziju protokola. | Protokol glavnog istraživanja je zamrznut; pilot se ne predstavlja kao glavni nalaz. |
 | 0.4: istraživanje | Rekrutovati 10–20 punoletnih dobrovoljaca po odobrenom protokolu; sprovesti obe varijante i nezavisno ocenjivanje. Prikazati pojedinačne/parne razlike, medijanu i IQR; SUS i poverenje odvojeno. | Anonimizovani agregati i proverljiva analiza postoje; H1–H3 se tumače uz ograničenja uzorka. |
-| 1.0: predaja | Doraditi diskusiju, doprinos i ograničenja; proveriti citate, tabele, slike, fusnote, paginaciju i priloge. Poslati mentoru, uneti korekcije, pa uz njegovo odobrenje nastavniku. | Formalna odobrenja su evidentirana pre statusa „spremno za predaju“. |
+| 1.0: predaja | Doraditi diskusiju, doprinos i ograničenja; proveriti citate, tabele, slike, spisak literature, paginaciju i priloge. Poslati mentoru, uneti korekcije, pa uz njegovo odobrenje nastavniku. | Formalna odobrenja su evidentirana pre statusa „spremno za predaju“. |
 
 Za **0.2** prioritet je validan tehnički i dokumentacioni baseline. Korisnički
 nalazi i potvrda hipoteza nisu njen uslov. Ako dataset, adapter ili ocene ne
@@ -140,11 +143,11 @@ su kontrolna lista za prvi tehnički blok.
 | Korak | Konkretno završiti | Procena aktivnog rada |
 | --- | --- | ---: |
 | Tehničko zatvaranje 0.2 | Validator/parity/CLI testovi, Pareto uslov, punoprecizan sort, stil, suite i izlaz su provereni; ostaje proverljiv atribut trajanja najma ako se želi tvrdnja o isključivo dugoročnom ulazu | otvoreno metodološko ograničenje |
-| Akademski tekst 0.2 | Poglavlja 4–6 i rank tabele su usklađeni u nacrtu; ostaju dijagrami, nezavisna provera 24 bibliografska zapisa i Word fusnote | 2–4 dana |
+| Akademski tekst 0.2 | Poglavlja 4–6 i rank tabele su usklađeni u nacrtu; ostaju dijagrami, nezavisna provera 24 bibliografska zapisa i numerisani citati u Word-u | 2–4 dana |
 | Ocene relevantnosti za H1 | Zaključati rubric i slepe prikaze, angažovati dva ocenjivača, razrešiti neslaganja, izračunati `nDCG@5`, `Precision@3` i top-1 | 2–4 dana aktivno, uz čekanje ocenjivača |
 | Pilot i UI za H2/H3 | Izolovana B varijanta, A/B tok, logging, prevod/provera SUS-a, saglasnost i pilot; po nalazu korigovati protokol | 4–7 dana |
 | Glavno istraživanje i analiza | Posle potrebnih odobrenja uključiti 10–20 punoletnih dobrovoljaca, sprovesti uparene zadatke, obraditi agregate i ograničenja | 4–8 dana aktivno, obično 1–3 nedelje kalendarski |
-| Završni rukopis i Word | Rezultati, diskusija, doprinos, zaključak, slike/tabele sa izvorima, sadržaj, fusnote, paginacija i provera 20–30 A4 strana | 3–5 dana |
+| Završni rukopis i Word | Rezultati, diskusija, doprinos, zaključak, slike/tabele sa izvorima, sadržaj, bibliografija, paginacija i provera 20–30 A4 strana | 3–5 dana |
 
 Raniji zbir od **15–28 radnih dana** i kalendarski okvir **4–8 nedelja** bili su
 procena za širi istraživački plan, uključujući učesnike; nisu procena za sadašnji
@@ -234,7 +237,7 @@ Na osnovu potvrđenih odluka, radna specifikacija PIR-a je:
 | Organizacija | Postoji; mentor iz organizacije ili sporazum još nije potvrđen |
 | Prva predaja | Mentoru, pa tek posle odobrenja predmetnom nastavniku, prema uputstvu |
 | Obim i format | Raniji radni cilj 30–35, najviše 35–40 strana zahteva potvrdu nastavnika; važeća preporuka je 20–30 strana. DOCX/PDF oblik proveriti sa nastavnikom. |
-| Citiranje | Fusnote prema pravilima iz prezentacije |
+| Citiranje | Raniji predlog: fusnote prema prezentaciji; aktuelni rukopis koristi oznake `[n]` i numerisanu literaturu na kraju |
 | Rok | Raniji cilj „do dve nedelje“ potiče iz avgustovskog planiranja; novi rok treba potvrditi. |
 | Tržište | Dugoročni najam u Srbiji |
 | Primarni cilj | Veća usklađenost izabrane ponude sa preferencijama korisnika |
@@ -454,7 +457,7 @@ primarno istraživanje već ograničava na tražioca.
    tumačenja.
 9. Kritički proceniti hipoteze, stručni doprinos, primenjivost, pretnje
    validnosti i ograničenja.
-10. Tek na kraju finalizovati uvod, zaključak, sažetak, slike, fusnote i spisak
+10. Tek na kraju finalizovati uvod, zaključak, sažetak, slike, numerisane citate i spisak
     literature.
 
 ### Radni predlog strukture PIR-a

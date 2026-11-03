@@ -12,7 +12,8 @@ rezultati prikupljeni.
   zamrznutim sintetičkim ulazom, lokalnim offline poređenjem i ciljanim
   proverama; nezavisne relevance ocene i korisnički rezultati još ne postoje.
 - [PIR DOCX za mentorski pregled](pir-za-mentorski-pregled.docx) i
-  [PIR PDF](pir-za-mentorski-pregled.pdf) — izvozi rukopisa 0.2 na 23 A4 strane.
+  [PIR PDF](pir-za-mentorski-pregled.pdf) — izvozi rukopisa 0.2 na 21 A4 stranu,
+  sa oznakama `[n]` u tekstu i numerisanim izvorima na kraju dokumenta.
   [ODT polazni dokument](pir-za-mentorski-pregled.odt) nastaje iz
   [skripte za izvoz](build-pir.py); uređivi [dijagrami](diagrams/) su uz rukopis.
   DOCX traži Times New Roman, a lokalni PDF koristi Liberation Serif jer

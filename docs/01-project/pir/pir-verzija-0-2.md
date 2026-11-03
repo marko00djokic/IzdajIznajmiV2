@@ -70,8 +70,8 @@
 8. Анализа стручног доприноса
 9. Ограничења и претње валидности
 10. Закључак и даљи рад
-11. Литература
-12. Прилози
+11. Прилози
+12. Литература
 
 # 1. Увод
 
@@ -82,7 +82,7 @@
 погодност могу се изразити као правила, док су цена, локација, површина и
 опремљеност међусобно супротстављени приоритети. DSS зато не замењује човека,
 него повезује податке, модел и интеракцију како би избор био доследнији и
-проверљивији.[^1][^2]
+проверљивији.[1][2]
 
 Платформа `IzdajIznajmiV2` обухвата огласе, претрагу, пријаве, обиласке,
 комуникацију и трансакционе кораке. KYC, security, chat, Reverb и polling су
@@ -98,7 +98,7 @@
 „објективно исправна“, већ репродуктиван начин да корисник зада компромис,
 види разлоге и задржи коначну одлуку. Recommender системи морају се вредновати
 и offline и кроз искуство корисника, јер сама prediction/ranking метрика не
-описује употребљивост, разумљивост и поверење.[^10][^11][^12]
+описује употребљивост, разумљивост и поверење.[10][11][12]
 
 ## 1.3. Истраживачка питања
 
@@ -119,7 +119,7 @@
 * **H1 — квалитет рангирања:** предложени хибридни модел постиже бољу
   усклађеност са независно дефинисаном релевантношћу огласа од постојеће
   хеуристике и базног редоследа. Примарна мера је `nDCG@5`; допунске су
-  `Precision@3` и top-1 ordinal relevance.[^22]
+  `Precision@3` и top-1 ordinal relevance.[22]
 * **H2 — ефикасност одлуке:** корисници уз унапређену варијанту завршавају
   задатак са мање јединствено отворених огласа него уз базну претрагу. Време и
   успешност задатка су секундарне мере.
@@ -127,7 +127,7 @@
   објашњењем има повољније резултате употребљивости, разумљивости и поверења.
   Пореде се **комплетне варијанте** A и B; са две варијанте није могуће
   изоловати узрочни ефекат само текстуалног објашњења. SUS, разумљивост и
-  поверење су различити конструкти и не сабирају се у једну скалу.[^11][^20]
+  поверење су различити конструкти и не сабирају се у једну скалу.[11][20]
 
 ## 1.5. Метод и организација
 
@@ -142,14 +142,14 @@ offline ranking протокол и мало експлоративно within-s
 ## 2.1. DSS и вишекритеријумско одлучивање
 
 Рад Gorry-а и Scott Morton-а и књига Keen-а и Scott Morton-а представљају
-ране изворе о системима за подршку одлучивању.[^1][^2] Избор смештаја овде
+ране изворе о системима за подршку одлучивању.[1][2] Избор смештаја овде
 посматрамо као делимично структуриран задатак: део захтева је дискретан,
 а део зависи од личног односа између критеријума. Ова класификација је
 ауторско полазиште, не емпиријски налаз тих извора.
 
-AHP изводи приоритете из парних поређења.[^3] Hwang и Yoon систематизују
-методе вишекритеријумског одлучивања,[^4] а Triantaphyllou их теоријски и
-емпиријски пореди.[^5] Избор начина нормализације и агрегирања зато треба
+AHP изводи приоритете из парних поређења.[3] Hwang и Yoon систематизују
+методе вишекритеријумског одлучивања,[4] а Triantaphyllou их теоријски и
+емпиријски пореди.[5] Избор начина нормализације и агрегирања зато треба
 документовати као пројектну одлуку. За кратак web задатак
 предлаже се лакше објашњива пондерисана сума, али тек после некомпензаторних
 филтера. Цена испод буџета не сме надокнадити одсуство обавезног интернета.
@@ -157,10 +157,10 @@ AHP изводи приоритете из парних поређења.[^3] Hw
 ## 2.2. Recommender системи и хибридизација
 
 Content-based, collaborative и хибридни приступи користе различите доказе о
-релевантности и имају различите cold-start и sparsity проблеме.[^6] Burke-ова
+релевантности и имају различите cold-start и sparsity проблеме.[6] Burke-ова
 таксономија показује да „хибридно“ означава начин комбиновања компоненти, не
-нужно machine learning.[^7][^8] Савремени приручник додатно разликује циљеве,
-контекст и evaluation слојеве.[^9]
+нужно machine learning.[7][8] Савремени приручник додатно разликује циљеве,
+контекст и evaluation слојеве.[9]
 
 Предлог овог рада је rule-based хибрид: експлицитне тежине имају примат, а
 понашајни профил их умерено прилагођава. Нема training скупа, fit поступка,
@@ -171,37 +171,37 @@ Laravel имплементација такође примењује фиксн�
 ## 2.3. Објашњивост, поверење и UX
 
 Објашњења могу служити транспарентности, исправљању, ефикасности, поверењу и
-прихватању, али оптимизација уверљивости није исто што и верно објашњење.[^13]
-Рани преглед пописује објашњења у препоручивању,[^14] а експеримент Herlocker-а
+прихватању, али оптимизација уверљивости није исто што и верно објашњење.[13]
+Рани преглед пописује објашњења у препоручивању,[14] а експеримент Herlocker-а
 и сарадника пореди различите приказе исте MovieLens препоруке и бележи
-различито прихватање.[^15] Bilgic и Mooney посебно раздвајају
-задовољство од промотивног ефекта.[^16] Зато разлог у предложеном систему мора
+различито прихватање.[15] Bilgic и Mooney посебно раздвајају
+задовољство од промотивног ефекта.[16] Зато разлог у предложеном систему мора
 проистећи из стварно коришћеног доприноса, без маркетиншког накнадног текста.
 
-Knijnenburg-ов модел UX-а раздваја објективне и субјективне конструкте.[^11]
+Knijnenburg-ов модел UX-а раздваја објективне и субјективне конструкте.[11]
 Pu и сарадници објавили су засебан оквир усредсређен на корисника, али његов
-садржај у овој провери није био доступан.[^12] H3 стога одвојено анализира
+садржај у овој провери није био доступан.[12] H3 стога одвојено анализира
 SUS, појединачне ставке разумљивости и појединачне ставке поверења.
 
 ## 2.4. Избор некретнине и смештаја
 
 Примена AHP-а на избор куће коју описују Ball и Srinivasan показује природну вишекритеријумску
-структуру домена.[^17] Рад Opoku-а и Abdul-Muhmin-а описује разлике у стамбеним атрибутима код
+структуру домена.[17] Рад Opoku-а и Abdul-Muhmin-а описује разлике у стамбеним атрибутима код
 испитаника са нижим примањима у Саудијској Арабији; Sirgy и сарадници
 указују на симболичке, поред функционалних, аспекте избора дома. Ове
-налазе не преносимо непосредно на дугорочни најам у Србији.[^18][^19] Скор зато није гаранција квалитета некретнине: служи
+налазе не преносимо непосредно на дугорочни најам у Србији.[18][19] Скор зато није гаранција квалитета некретнине: служи
 само за ужу листу пре провере, разговора и обиласка.
 
 ## 2.5. Евалуација
 
-Zangerle и Bauer систематизују offline, online и user-study перспективе,[^10]
-а Shani и Gunawardana показују да избор метрике зависи од задатка.[^23]
+Zangerle и Bauer систематизују offline, online и user-study перспективе,[10]
+а Shani и Gunawardana показују да избор метрике зависи од задатка.[23]
 `nDCG` подржава степеновану релевантност и већу тежину ставки при врху листе;
-у овом раду служи као планирана мера, не као израчунат резултат.[^10][^22]
+у овом раду служи као планирана мера, не као израчунат резултат.[10][22]
 SUS је десетоставни инструмент чији трансформисани резултат 0–100 није
-проценат; његова емпиријска употреба захтева опрезно тумачење.[^20][^21]
+проценат; његова емпиријска употреба захтева опрезно тумачење.[20][21]
 Са 10–20 учесника inferential power је ограничен, па су дескриптивни приказ и
-величина ефекта важнији од бинарног читања `p` вредности.[^24]
+величина ефекта важнији од бинарног читања `p` вредности.[24]
 
 ## 2.6. Интегрисане технологије као носилац експеримента
 
@@ -666,43 +666,7 @@ pre-experimental протоколу. Замрзнути улаз, провере
 [план до Word рукописа](pir-plan.md#preostali-rad-do-rukopisa-za-word-i-mentorski-pregled)
 води преостале кораке.
 
-# 11. Литература
-
-Сви извори у списку су употребљени у тексту; детаљи провере су у
-[`literature-matrix.md`](research/literature-matrix.md).
-Цитирање прати форму из приложеног примера PIR-а и факултетске презентације:
-Фуснота при првом релевантном исказу садржи аутора, годину, пун наслов,
-часопис/зборник или издавача, број и стране када постоје, те DOI или
-стабилан URL. У извозном DOCX/PDF документу фусноте су на дну стране, а главни
-текст је обликован као у примеру: Times New Roman 12 pt, проред 1,5 и маргине
-2,5 cm. Коначна пагинација не мења библиографске податке.
-
-[^1]: Gorry, G. A. и Scott Morton, M. S. (1971), „A Framework for Management Information Systems“, *Sloan Management Review*, 13(1), 55–70, https://sloanreview.mit.edu/article/a-framework-for-management-information-systems/.
-[^2]: Keen, P. G. W. и Scott Morton, M. S. (1978), *Decision Support Systems: An Organizational Perspective*, Addison-Wesley, ISBN 9780201036676.
-[^3]: Saaty, T. L. (1977), „A Scaling Method for Priorities in Hierarchical Structures“, *Journal of Mathematical Psychology*, 15(3), 234–281, https://doi.org/10.1016/0022-2496(77)90033-5.
-[^4]: Hwang, C.-L. и Yoon, K. (1981), *Multiple Attribute Decision Making: Methods and Applications: A State-of-the-Art Survey*, Springer, LNEMS 186, https://doi.org/10.1007/978-3-642-48318-9.
-[^5]: Triantaphyllou, E. (2000), *Multi-Criteria Decision Making Methods: A Comparative Study*, Springer, https://doi.org/10.1007/978-1-4757-3157-6.
-[^6]: Adomavicius, G. и Tuzhilin, A. (2005), „Toward the Next Generation of Recommender Systems: A Survey of the State-of-the-Art and Possible Extensions“, *IEEE Transactions on Knowledge and Data Engineering*, 17(6), 734–749, https://doi.org/10.1109/TKDE.2005.99.
-[^7]: Burke, R. (2002), „Hybrid Recommender Systems: Survey and Experiments“, *User Modeling and User-Adapted Interaction*, 12, 331–370, https://doi.org/10.1023/A:1021240730564.
-[^8]: Burke, R. (2007), „Hybrid Web Recommender Systems“, у *The Adaptive Web*, 377–408, Springer, https://doi.org/10.1007/978-3-540-72079-9_12.
-[^9]: Ricci, F., Rokach, L. и Shapira, B. (ур.) (2022), *Recommender Systems Handbook*, 3. изд., Springer, https://doi.org/10.1007/978-1-0716-2197-4.
-[^10]: Zangerle, E. и Bauer, C. (2022), „Evaluating Recommender Systems: Survey and Framework“, *ACM Computing Surveys*, 55(8), article 170, 1–38, https://doi.org/10.1145/3556536.
-[^11]: Knijnenburg, B. P., Willemsen, M. C., Gantner, Z., Soncu, H. и Newell, C. (2012), „Explaining the User Experience of Recommender Systems“, *User Modeling and User-Adapted Interaction*, 22, 441–504, https://doi.org/10.1007/s11257-011-9118-4.
-[^12]: Pu, P., Chen, L. и Hu, R. (2011), „A User-Centric Evaluation Framework for Recommender Systems“, *RecSys ’11*, 157–164, https://doi.org/10.1145/2043932.2043962.
-[^13]: Tintarev, N. и Masthoff, J. (2012), „Evaluating the Effectiveness of Explanations for Recommender Systems: Methodological Issues and Empirical Studies on the Impact of Personalization“, *User Modeling and User-Adapted Interaction*, 22, 399–439, https://doi.org/10.1007/s11257-011-9117-5.
-[^14]: Tintarev, N. и Masthoff, J. (2007), „A Survey of Explanations in Recommender Systems“, *ICDE Workshops*, 801–810, https://doi.org/10.1109/ICDEW.2007.4401070.
-[^15]: Herlocker, J. L., Konstan, J. A. и Riedl, J. (2000), „Explaining Collaborative Filtering Recommendations“, *CSCW ’00*, 241–250, https://doi.org/10.1145/358916.358995.
-[^16]: Bilgic, M. и Mooney, R. J. (2005), „Explaining Recommendations: Satisfaction vs. Promotion“, *Beyond Personalization Workshop*, https://www.cs.utexas.edu/~ai-lab/pub-view.php?PubID=51494.
-[^17]: Ball, J. и Srinivasan, V. C. (1994), „Using the Analytic Hierarchy Process in House Selection“, *Journal of Real Estate Finance and Economics*, 9, 69–85, https://doi.org/10.1007/BF01153589.
-[^18]: Opoku, R. A. и Abdul-Muhmin, A. G. (2010), „Housing Preferences and Attribute Importance among Low-income Consumers in Saudi Arabia“, *Habitat International*, 34(2), 219–227, https://doi.org/10.1016/j.habitatint.2009.09.006.
-[^19]: Sirgy, M. J., Grzeskowiak, S. и Su, C. (2005), „Explaining Housing Preference and Choice: The Role of Self-Congruity and Functional Congruity“, *Journal of Housing and the Built Environment*, 20(4), 329–347, https://doi.org/10.1007/s10901-005-9020-7.
-[^20]: Brooke, J. (1996), „SUS: A ‘Quick and Dirty’ Usability Scale“, у *Usability Evaluation in Industry*, 189–194, Taylor & Francis; текст: https://digital.ahrq.gov/sites/default/files/docs/survey/systemusabilityscale%2528sus%2529_comp%255B1%255D.pdf.
-[^21]: Bangor, A., Kortum, P. T. и Miller, J. T. (2008), „An Empirical Evaluation of the System Usability Scale“, *International Journal of Human–Computer Interaction*, 24(6), 574–594, https://doi.org/10.1080/10447310802205776.
-[^22]: Järvelin, K. и Kekäläinen, J. (2002), „Cumulated Gain-Based Evaluation of IR Techniques“, *ACM Transactions on Information Systems*, 20(4), 422–446, https://doi.org/10.1145/582415.582418.
-[^23]: Shani, G. и Gunawardana, A. (2011), „Evaluating Recommendation Systems“, у *Recommender Systems Handbook*, 257–297, Springer, https://doi.org/10.1007/978-0-387-85820-3_8.
-[^24]: Cohen, J. (1988), *Statistical Power Analysis for the Behavioral Sciences*, 2. изд., Routledge, ISBN 9780805802832; DOI https://doi.org/10.4324/9780203771587 односи се на касније електронско издање.
-
-# 12. Прилози
+# 11. Прилози
 
 Прилоге верзије 0.2 чине замрзнути
 [`dataset-v1.json`](research/dataset-v1.json),
@@ -714,3 +678,34 @@ pre-experimental протоколу. Замрзнути улаз, провере
 [матрица доказа](research/evidence-matrix.md),
 [сценарији](research/scenarios.md) и празни
 [инструменти](research/instruments.md). Попуњени одговори намерно не постоје.
+
+# 12. Литература
+
+Пуни библиографски подаци наведени су на крају документа. Ознаке [n] у тексту
+упућују на одговарајући број извора испод; детаљи провере су у
+[`literature-matrix.md`](research/literature-matrix.md).
+
+[1] Gorry, G. A. и Scott Morton, M. S. (1971), „A Framework for Management Information Systems“, *Sloan Management Review*, 13(1), 55–70, https://sloanreview.mit.edu/article/a-framework-for-management-information-systems/.
+[2] Keen, P. G. W. и Scott Morton, M. S. (1978), *Decision Support Systems: An Organizational Perspective*, Addison-Wesley, ISBN 9780201036676.
+[3] Saaty, T. L. (1977), „A Scaling Method for Priorities in Hierarchical Structures“, *Journal of Mathematical Psychology*, 15(3), 234–281, https://doi.org/10.1016/0022-2496(77)90033-5.
+[4] Hwang, C.-L. и Yoon, K. (1981), *Multiple Attribute Decision Making: Methods and Applications: A State-of-the-Art Survey*, Springer, LNEMS 186, https://doi.org/10.1007/978-3-642-48318-9.
+[5] Triantaphyllou, E. (2000), *Multi-Criteria Decision Making Methods: A Comparative Study*, Springer, https://doi.org/10.1007/978-1-4757-3157-6.
+[6] Adomavicius, G. и Tuzhilin, A. (2005), „Toward the Next Generation of Recommender Systems: A Survey of the State-of-the-Art and Possible Extensions“, *IEEE Transactions on Knowledge and Data Engineering*, 17(6), 734–749, https://doi.org/10.1109/TKDE.2005.99.
+[7] Burke, R. (2002), „Hybrid Recommender Systems: Survey and Experiments“, *User Modeling and User-Adapted Interaction*, 12, 331–370, https://doi.org/10.1023/A:1021240730564.
+[8] Burke, R. (2007), „Hybrid Web Recommender Systems“, у *The Adaptive Web*, 377–408, Springer, https://doi.org/10.1007/978-3-540-72079-9_12.
+[9] Ricci, F., Rokach, L. и Shapira, B. (ур.) (2022), *Recommender Systems Handbook*, 3. изд., Springer, https://doi.org/10.1007/978-1-0716-2197-4.
+[10] Zangerle, E. и Bauer, C. (2022), „Evaluating Recommender Systems: Survey and Framework“, *ACM Computing Surveys*, 55(8), article 170, 1–38, https://doi.org/10.1145/3556536.
+[11] Knijnenburg, B. P., Willemsen, M. C., Gantner, Z., Soncu, H. и Newell, C. (2012), „Explaining the User Experience of Recommender Systems“, *User Modeling and User-Adapted Interaction*, 22, 441–504, https://doi.org/10.1007/s11257-011-9118-4.
+[12] Pu, P., Chen, L. и Hu, R. (2011), „A User-Centric Evaluation Framework for Recommender Systems“, *RecSys ’11*, 157–164, https://doi.org/10.1145/2043932.2043962.
+[13] Tintarev, N. и Masthoff, J. (2012), „Evaluating the Effectiveness of Explanations for Recommender Systems: Methodological Issues and Empirical Studies on the Impact of Personalization“, *User Modeling and User-Adapted Interaction*, 22, 399–439, https://doi.org/10.1007/s11257-011-9117-5.
+[14] Tintarev, N. и Masthoff, J. (2007), „A Survey of Explanations in Recommender Systems“, *ICDE Workshops*, 801–810, https://doi.org/10.1109/ICDEW.2007.4401070.
+[15] Herlocker, J. L., Konstan, J. A. и Riedl, J. (2000), „Explaining Collaborative Filtering Recommendations“, *CSCW ’00*, 241–250, https://doi.org/10.1145/358916.358995.
+[16] Bilgic, M. и Mooney, R. J. (2005), „Explaining Recommendations: Satisfaction vs. Promotion“, *Beyond Personalization Workshop*, https://www.cs.utexas.edu/~ai-lab/pub-view.php?PubID=51494.
+[17] Ball, J. и Srinivasan, V. C. (1994), „Using the Analytic Hierarchy Process in House Selection“, *Journal of Real Estate Finance and Economics*, 9, 69–85, https://doi.org/10.1007/BF01153589.
+[18] Opoku, R. A. и Abdul-Muhmin, A. G. (2010), „Housing Preferences and Attribute Importance among Low-income Consumers in Saudi Arabia“, *Habitat International*, 34(2), 219–227, https://doi.org/10.1016/j.habitatint.2009.09.006.
+[19] Sirgy, M. J., Grzeskowiak, S. и Su, C. (2005), „Explaining Housing Preference and Choice: The Role of Self-Congruity and Functional Congruity“, *Journal of Housing and the Built Environment*, 20(4), 329–347, https://doi.org/10.1007/s10901-005-9020-7.
+[20] Brooke, J. (1996), „SUS: A ‘Quick and Dirty’ Usability Scale“, у *Usability Evaluation in Industry*, 189–194, Taylor & Francis; текст: https://digital.ahrq.gov/sites/default/files/docs/survey/systemusabilityscale%2528sus%2529_comp%255B1%255D.pdf.
+[21] Bangor, A., Kortum, P. T. и Miller, J. T. (2008), „An Empirical Evaluation of the System Usability Scale“, *International Journal of Human–Computer Interaction*, 24(6), 574–594, https://doi.org/10.1080/10447310802205776.
+[22] Järvelin, K. и Kekäläinen, J. (2002), „Cumulated Gain-Based Evaluation of IR Techniques“, *ACM Transactions on Information Systems*, 20(4), 422–446, https://doi.org/10.1145/582415.582418.
+[23] Shani, G. и Gunawardana, A. (2011), „Evaluating Recommendation Systems“, у *Recommender Systems Handbook*, 257–297, Springer, https://doi.org/10.1007/978-0-387-85820-3_8.
+[24] Cohen, J. (1988), *Statistical Power Analysis for the Behavioral Sciences*, 2. изд., Routledge, ISBN 9780805802832; DOI https://doi.org/10.4324/9780203771587 односи се на касније електронско издање.
