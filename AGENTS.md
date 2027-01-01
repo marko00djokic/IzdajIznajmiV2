@@ -28,6 +28,7 @@ produkciju.
 | `docs/` | Kanonska projektna, razvojna, feature, API, QA i ops dokumentacija |
 | `ops/` | Deploy/rollback, Nginx, backup, supervisor i k6 skripte |
 | `.ai/memory/` | Kratak status projekta za roadmap i nastavak ranijeg rada |
+| `.tasks/` | Lokalni kontekst taskova koji agenti dele; verzionisan je samo `.tasks/AGENTS.md` |
 | `.github/workflows/` | CI i deploy workflow-i |
 | `example/` | Samo read-only referenca; nije deo aplikacije niti se menja u projektnim zadacima |
 
@@ -64,7 +65,18 @@ u `backend/`.
 5. Napravi najmanju koherentnu izmenu i pokreni ciljane provere; puni suite
    biraj prema riziku.
 
-## Serena i OpenSpec
+## Rad na tasku iz `.tasks/`
+
+Kada korisnik navede fajl ili folder u `.tasks/`, na primer
+`.tasks/2026-01/2026-01-01/01-task.md`, taj folder je aktivni task i polazni
+kontekst. Pre bilo kakvog rada pročitaj `.tasks/AGENTS.md` i fajlove taska.
+
+Dok je task aktivan, `02-analyze.md` i ostale postojeće fajlove taska održavaj
+**bez posebne naredbe**, najkasnije pre završnog odgovora, i kada nijedan `task-*`
+skill nije pozvan. Novi agent mora moći da nastavi samo iz tog foldera. Sama
+putanja nije zahtev za kodiranje.
+
+## Serena, skillovi i planiranje
 
 Serena MCP je preporučeni alat za semantičku navigaciju kroz kod. Koristi ga
 kada zadatak zahteva pronalaženje simbola i referenci, praćenje call-site-ova i
@@ -74,19 +86,30 @@ codebase-a i pre arhitektonske odluke. Za tačnu tekstualnu pretragu, listanje
 fajlova ili malu dokumentacionu/config izmenu dovoljan je `rg` i direktno
 čitanje fajla.
 
-OpenSpec je zvanični CLI + skill workflow za Codex i Claude Code (nije MCP
-server). Preporučuje se pre implementacije nove ili nedovoljno precizne
-funkcionalnosti, breaking izmene, većeg refaktora i promene koja zahvata više slojeva ili važan ugovor
-(API, data model, auth/security, realtime/search ili deploy). Koristi
-skill `openspec-explore` kada prvo treba razjasniti problem i opcije, a
-`openspec-propose` kada zahtev treba pretvoriti u proposal, specifikacije,
-design i taskove za pregled pre koda. Za mali lokalizovani bug, mehaničku
-izmenu ili copy/docs-only korekciju ne pravi OpenSpec change osim ako korisnik
-to izričito traži. Skill se poziva sa `$ime` u Codex-u, odnosno `/ime` u Claude
-Code-u.
+Projektni skillovi su isti za Codex i Claude Code. Skill se poziva sa `$ime` u
+Codex-u, odnosno `/ime` u Claude Code-u:
 
-Kod većih promena prvo koristi Serenu da potvrdi postojeći tok, pa nalaze ugradi
-u OpenSpec proposal. Setup i provera oba alata opisani su u
+| Skill | Kada |
+| --- | --- |
+| `task-analyze` | analiza zahteva, ponašanja ili bug-a kroz razgovor; bez kodiranja |
+| `task-implementation` | implementacioni plan ili izvršenje plana, uz `PASSED`/`NOT PASSED` izveštaj |
+| `task-handoff` | dopuna konteksta taska i priprema za sledećeg agenta |
+| `task-consult` | brzo i jednostavno pojašnjenje iz postojećeg konteksta |
+| `docs-sync` | usklađivanje Markdown dokumentacije sa kodom i odlukama |
+| `api-contract-change` | promena rute, request/response polja, autorizacije endpoint-a ili frontend servisa |
+| `laravel-best-practices` | pisanje, pregled ili refaktor Laravel koda |
+| `vue-testing-best-practices` | Vitest, Vue Test Utils i Playwright testovi |
+| `diagnosing-bugs` | povremen, višeslojan ili performansni bug; ne za bug sa očiglednim uzrokom |
+
+Planiranje prilagodi riziku. Jasnu ili malu izmenu radi odmah. Za nejasan
+zahtev, breaking izmenu, veći refaktor ili promenu auth/security, realtime,
+search ili deploy arhitekture prvo predloži kratak plan, po mogućstvu kroz plan
+mode alata, i sačekaj potvrdu. Za rad kroz `.tasks/` plan je
+`03-implementation-plan.md`; van toga ne pravi proposal/spec/task fajlove osim
+ako korisnik to izričito traži. OpenSpec se više ne koristi; `openspec/` je
+istorijski zapis PIR evaluacije.
+
+Setup, poreklo i održavanje skillova opisani su u
 [`docs/03-development/ai-agent-tools.md`](docs/03-development/ai-agent-tools.md).
 
 ## Kritični gotchas
