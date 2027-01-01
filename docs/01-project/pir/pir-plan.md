@@ -161,7 +161,7 @@ evaluacija ili revizija hipoteza ostaje odluka za usaglašavanje sa mentorom.
    [priloge](research/README.md). Proveri `git status --short` i sačuvaj
    postojeće izmene pri premeštanju PIR fajlova.
 2. Tehničke navode iz 0.1 proveri prema trenutnom kodu, testovima i config-u.
-   Za implementaciju preko više slojeva koristi Serena/OpenSpec postupak iz
+   Za implementaciju preko više slojeva prati pravila za Serenu, skillove i planiranje iz
    [vodiča za agente](../../03-development/ai-agent-tools.md).
 3. Uz svaku verziju zabeleži datum, commit, status implementacije i merenja,
    izmenjene odluke i tačne komande sa ishodima.

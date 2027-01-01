@@ -1,15 +1,13 @@
 # AI agent alati
 
-Ovaj projekat koristi Serena MCP za semantički rad sa codebase-om i zvanični
-OpenSpec CLI/skill workflow za spec-driven planiranje većih promena. Podržani
-su Codex i Claude Code. OpenSpec trenutno nije MCP server; njegovi skill-ovi se
-generišu posebno za svaki alat.
+Ovaj projekat koristi Serena MCP za semantički rad sa codebase-om i mali skup
+projektnih skillova. Podržani su Codex i Claude Code.
 
 | Namena | Codex | Claude Code |
 | --- | --- | --- |
 | Projektna pravila | `AGENTS.md` (root i ugnježdeni) | isti `AGENTS.md` fajlovi |
-| OpenSpec skill-ovi | `.agents/skills/` | `.claude/skills/` |
-| Poziv skill-a | `$openspec-propose` | `/openspec-propose` |
+| Projektni skillovi | `.agents/skills/` | `.claude/skills/` |
+| Poziv skill-a | `$api-contract-change` | `/api-contract-change` |
 | Serena MCP | `.codex/config.toml` | `.mcp.json` |
 | OpenAlex i Semantic Scholar MCP (samo PIR) | korisnički `~/.codex/config.toml` | `.mcp.json` |
 
@@ -24,25 +22,15 @@ se pročita eksplicitno. Starija verzija se ažurira sa `claude update`.
 
 ## Preduslovi i instalacija
 
-Repo pin-uje Node.js `20.19.5` kroz `.nvmrc`. Serena zahteva `uv`, a OpenSpec
-Node.js `20.19.0+`.
+Repo pin-uje Node.js `20.19.5` kroz `.nvmrc`. Serena zahteva `uv`:
 
-```powershell
-# Serena
+```bash
 uv tool install -p 3.13 serena-agent
 serena init
-
-# OpenSpec
-npm install -g @fission-ai/openspec@latest
-openspec update
 ```
 
-Serena MCP konfiguracija i projektni LSP jezici (`php`, `vue`, `typescript`)
-već su verzionisani. OpenSpec struktura, konfiguracija i core skill-ovi
-za oba alata takođe su verzionisani, pa se `openspec init` ne ponavlja na svakom
-checkout-u. Skill fajlovi su generisani: ne menjaj ih ručno, već ih posle
-nadogradnje CLI-ja osveži sa `openspec update` i pregledaj diff. `init` i
-`update` mogu da izmene i globalni profil u `~/.config/openspec/config.json`.
+Serena MCP konfiguracija, projektni LSP jezici (`php`, `vue`, `typescript`) i
+skillovi već su verzionisani, pa za skillove nema posebne instalacije.
 
 Posle prve instalacije ili promene MCP/skill konfiguracije restartuj agenta da
 učita nove alate. Claude Code pri prvom pokretanju traži odobrenje za servere iz
@@ -64,53 +52,77 @@ Ne koristi Serenu samo radi jednostavnog listanja fajlova, tačne tekstualne
 pretrage, čitanja Markdown/config fajla ili male lokalne izmene bez odnosa među
 simbolima; za to su `rg` i direktno čitanje brži i jasniji.
 
-## Kada koristiti OpenSpec
+## Projektni skillovi
 
-OpenSpec je preporučen pre pisanja koda kada promena ima makar jednu od ovih
-osobina:
+| Skill | Namena | Poreklo |
+| --- | --- | --- |
+| `task-analyze` | Poslovna i tehnička analiza kroz razgovor, bez kodiranja | projektni |
+| `task-implementation` | Plan za novog agenta ili izvršenje plana sa izveštajem | projektni |
+| `task-handoff` | Dopuna i priprema konteksta za sledećeg agenta | projektni |
+| `task-consult` | Kratka pojašnjenja iz postojećeg konteksta | projektni |
+| `docs-sync` | Usklađivanje dokumentacije sa kodom i odlukama | projektni |
+| `api-contract-change` | Promena ugovora kroz backend, oba frontend adaptera, testove i dokumentaciju | projektni |
+| `laravel-best-practices` | Eloquent, migracije, queue, validacija i security pravila | [laravel/boost](https://github.com/laravel/boost) `0b4c7bb` |
+| `vue-testing-best-practices` | Vitest, Vue Test Utils i Playwright obrasci | [vuejs-ai/skills](https://github.com/vuejs-ai/skills) `198f0cd` |
+| `diagnosing-bugs` | Dijagnostika teških bagova kroz pouzdanu reprodukciju | [mattpocock/skills](https://github.com/mattpocock/skills) `558baad` |
 
-- nova funkcionalnost ili značajna promena korisničkog ponašanja;
-- zahtev je nejasan ili postoji više podjednako validnih rešenja;
-- promena prelazi frontend/backend granicu ili menja API/data ugovor;
-- utiče na auth/security/KYC, realtime, search ili deploy arhitekturu;
-- predstavlja breaking promenu, migraciju ili veći refactor;
-- zahteva jasan trag odluka i acceptance scenarije pre implementacije.
+Spoljni skillovi su pod MIT licencom i prilagođeni su projektu: Boost pravila su
+renderovana iz Blade šablona, uklonjene su reference na neinstalirane alate, a
+okidač za `diagnosing-bugs` je sužen na teške bagove. `AGENTS.md` ima prednost
+nad skillom.
 
-Koristi `openspec-explore` za read-only istraživanje problema i opcija,
-`openspec-propose` za kompletan predlog, `openspec-update-change` za doradu
-predloga, `openspec-apply-change` tek nakon pregleda predloga, a
-`openspec-archive-change` kada je implementacija završena i proverena.
-`openspec-sync-specs` prenosi delta specifikacije u glavne bez arhiviranja.
-Ispred imena ide `$` u Codex-u, a `/` u Claude Code-u. Za mali lokalizovani
-bug, mehaničku izmenu ili copy/docs-only korekciju OpenSpec obično nije potreban.
+- Menjaj verziju u `.agents/skills/`, pa iste fajlove prenesi u
+  `.claude/skills/`. Direktorijumi moraju ostati identični.
+- Spoljni skill ažuriraj samo ručno: pregledaj upstream diff, zadrži navedena
+  prilagođavanja i upiši novi commit u tabelu.
+- Ne pokreći `php artisan boost:install` bez pregleda izlaza. Može da napravi
+  `CLAUDE.md` i izmeni `AGENTS.md` i MCP konfiguraciju.
+- Novi skill dodaj tek kada se isti propust ili postupak ponavlja.
 
-Za veću brownfield promenu redosled je:
+## Rad na taskovima sa više agenata
 
-1. Serena potvrđuje postojeće simbole, reference i tok izvršavanja.
-2. OpenSpec beleži cilj, scenarije, design odluke i zadatke.
-3. Implementacija prati odobreni change i postojeća `AGENTS.md` pravila.
-4. Testovi i ručni E2E scenario potvrđuju rezultat pre arhiviranja change-a.
+Folder `.tasks/YYYY-MM/YYYY-MM-DD/` sadrži zajednički kontekst jednog taska.
+Uobičajen tok je:
+
+1. Upiši zahtev u `01-task.md` i prosledi putanju agentu uz `task-analyze`.
+2. Kada je analiza `SPREMNO ZA PLAN`, pokreni `task-implementation` za plan.
+3. Novom agentu prosledi folder uz `task-implementation` za izvršenje plana.
+4. Po potrebi koristi `task-consult` za pojašnjenja, `task-handoff` pri promeni
+   agenta i `docs-sync` za prenos trajnih odluka u dokumentaciju.
+
+Manji task ne mora da prođe sve korake. Nazive fajlova, održavanje i sledeći
+korak određuje [`.tasks/AGENTS.md`](../../.tasks/AGENTS.md). Folderi taskova su u
+`.gitignore` jer je repozitorijum javan; agent u drugom worktree-u ili u cloud-u
+zato ih ne vidi dok mu se ne proslede.
+
+## Planiranje
+
+Kada je plan potreban određuje root [`AGENTS.md`](../../AGENTS.md). Koristi se
+plan mode alata, a za task iz `.tasks/` fajl `03-implementation-plan.md`. Značajna, teško
+reverzibilna odluka beleži se kao ADR u
+[`docs/02-architecture/decisions/`](../02-architecture/decisions/README.md).
+
+OpenSpec je ranije korišćen za jednu promenu. Direktorijum `openspec/` zadržan
+je kao istorijski zapis na koji se poziva PIR dokumentacija; njegovi skillovi su
+uklonjeni, a CLI nije potreban.
 
 ## Provera setupa
 
-```powershell
+```bash
 node --version
 serena --version
 serena project health-check .
 codex mcp list    # Codex
 claude mcp list   # Claude Code
-openspec --version
-openspec context --json
-openspec list --json
+diff -r .agents/skills .claude/skills
 ```
 
 Očekivano je da Serena health-check prijavi uspešan rad simbolskih alata,
-lista MCP servera korišćenog agenta prikaže `serena`, a OpenSpec komande razreše
-root ovog repozitorijuma. Claude Code prikazuje projektne servere kao neodobrene
+lista MCP servera korišćenog agenta prikaže `serena`, a `diff` ne ispiše ništa.
+Claude Code prikazuje projektne servere kao neodobrene
 dok ih korisnik ne prihvati.
 
 Zvanična uputstva: [Serena Quick Start](https://github.com/oraios/serena#quick-start),
-[OpenSpec Quick Start](https://github.com/Fission-AI/OpenSpec#quick-start),
 [Codex MCP konfiguracija](https://developers.openai.com/codex/mcp),
 [Claude Code memory](https://code.claude.com/docs/en/memory) i
 [Claude Code skills](https://code.claude.com/docs/en/skills).

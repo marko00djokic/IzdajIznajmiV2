@@ -10,3 +10,7 @@ frontend/.env.staging
 frontend/.env.local
 /example
 .claude/settings.local.json
+
+# Lokalni kontekst taskova; verzionisu se samo pravila
+/.tasks/*
+!/.tasks/AGENTS.md
