@@ -9,3 +9,4 @@ frontend/.env.production
 frontend/.env.staging
 frontend/.env.local
 /example
+.claude/settings.local.json

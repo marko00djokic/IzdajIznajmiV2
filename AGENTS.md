@@ -12,6 +12,10 @@ produkciju.
   dokument.
 - Za početnu navigaciju pročitaj samo ovaj fajl. Dodatne dokumente biraj iz
   tabele ispod.
+- Ovaj fajl je zajednički za Codex i Claude Code. Pre rada u `frontend/`,
+  `backend/`, `docs/`, `docs/01-project/pir/` ili `ops/` pročitaj i tamošnji
+  `AGENTS.md`, čak i ako ga alat nije automatski učitao. Ne dodaj `CLAUDE.md`:
+  Claude Code bi tada podrazumevano prestao da čita `AGENTS.md` fajlove.
 - Centralna dokumentacija je na srpskom, latinicom; tehnički identifikatori
   ostaju na engleskom.
 
@@ -70,15 +74,16 @@ codebase-a i pre arhitektonske odluke. Za tačnu tekstualnu pretragu, listanje
 fajlova ili malu dokumentacionu/config izmenu dovoljan je `rg` i direktno
 čitanje fajla.
 
-OpenSpec je zvanični CLI + Codex skill workflow (nije MCP server). Preporučuje
-se pre implementacije nove ili nedovoljno precizne funkcionalnosti, breaking
-izmene, većeg refaktora i promene koja zahvata više slojeva ili važan ugovor
+OpenSpec je zvanični CLI + skill workflow za Codex i Claude Code (nije MCP
+server). Preporučuje se pre implementacije nove ili nedovoljno precizne
+funkcionalnosti, breaking izmene, većeg refaktora i promene koja zahvata više slojeva ili važan ugovor
 (API, data model, auth/security, realtime/search ili deploy). Koristi
-`$openspec-explore` kada prvo treba razjasniti problem i opcije, a
-`$openspec-propose` kada zahtev treba pretvoriti u proposal, specifikacije,
+skill `openspec-explore` kada prvo treba razjasniti problem i opcije, a
+`openspec-propose` kada zahtev treba pretvoriti u proposal, specifikacije,
 design i taskove za pregled pre koda. Za mali lokalizovani bug, mehaničku
 izmenu ili copy/docs-only korekciju ne pravi OpenSpec change osim ako korisnik
-to izričito traži.
+to izričito traži. Skill se poziva sa `$ime` u Codex-u, odnosno `/ime` u Claude
+Code-u.
 
 Kod većih promena prvo koristi Serenu da potvrdi postojeći tok, pa nalaze ugradi
 u OpenSpec proposal. Setup i provera oba alata opisani su u
